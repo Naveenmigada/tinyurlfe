@@ -1,38 +1,161 @@
-.App {
-  text-align: center;
+/* App.css - Final Light Theme, Centering, Borders, and Layout */
+
+:root {
+  /* Professional Light Theme Colors */
+  --primary-color: #007bff; /* Standard Blue */
+  --secondary-color: #343a40; /* Dark text/header accent */
+  --background-light: #ffffff; /* Card Background */
+  --surface-color: #f8f9fa; /* Table/Form Background */
+  --text-dark: #212529; /* Main text color */
+  --text-subtle: #6c757d;
+  --border-color: #dee2e6;
+  --error-color: #dc3545; 
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --font-family: 'Inter', sans-serif; 
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Global Body Style */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--text-dark);
   min-height: 100vh;
+}
+
+/* --- Dashboard Container (Surface Card) --- */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 35px;
+  background: var(--background-light); 
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px var(--shadow-color); 
+}
+
+h2 {
+    color: var(--secondary-color);
+    text-shadow: none;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 30px; 
+}
+
+/* --- Form and Inputs (Centering & Spacing) --- */
+.add-link-form {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 15px;
+  /* Centered and constrained form */
+  width: 95%; 
+  margin: 0 auto 40px auto; 
+  align-items: stretch;
 }
 
-.App-link {
-  color: #61dafb;
+.add-link-form input {
+  flex: 1;
+  padding: 12px 15px;
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.add-link-form input::placeholder {
+    color: var(--text-subtle);
+}
+
+.add-link-form input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+  outline: none;
+}
+
+/* --- Buttons --- */
+button {
+  padding: 12px 20px;
+  background: var(--primary-color);
+  color: #ffffff; 
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+.delete-button {
+  background: var(--error-color);
+  color: #ffffff;
+}
+
+/* --- Table Styling --- */
+.table-responsive {
+    overflow-x: auto;
+    /* Vertical margin remains here */
+    margin: 40px 0; 
+    max-width: 100%;
+}
+
+table {
+  /* Border/Centering/Width are INLINE in Dashboard.js */
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-color);
+}
+
+thead {
+  background-color: var(--border-color); 
+}
+
+th, td {
+  padding: 14px 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  /* Explicit cell borders */
+  border: 1px solid var(--border-color); 
+  color: var(--text-dark);
+}
+
+th {
+  font-weight: 700;
+  color: var(--secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Row Styling */
+tbody tr:hover {
+  background-color: #e9ecef; 
+}
+
+/* Truncate needs to be aligned left for readability */
+.truncate {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-subtle);
+  text-align: left; 
+  padding-left: 5px; 
+}
+
+/* --- Responsive Adjustments remain the same --- */
+@media (max-width: 768px) {
+  .dashboard-container {
+    margin: 20px 10px;
+    padding: 20px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .add-link-form {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  table {
+    min-width: 750px; 
+  }
+  
+  th, td {
+      padding: 12px 15px;
   }
 }
